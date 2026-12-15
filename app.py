@@ -1,6 +1,7 @@
 
 
 
+
 """
 SIEVE
 Stage 10: Advanced Customer Intelligence Dashboard
@@ -53,6 +54,17 @@ st.set_page_config(
     page_title="SIEVE | Brand Intelligence",
     page_icon="🔍",
     layout="wide",
+)
+
+st.logo(
+    "assets/sieve_logo.png",
+    size="large"
+)
+
+# Main dashboard logo
+st.image(
+    "assets/sieve_logo.png",
+    width=120
 )
 
 st.title("SIEVE")

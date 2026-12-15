@@ -1,0 +1,45 @@
+brand,review,rating,sentiment,cleaned_review
+Zara,The denim jacket fits perfectly and the stitching looks premium,5,Positive,denim jacket fits perfectly stitching looks premium
+H&M,Loved the cotton tshirt. Soft fabric and true to size,5,Positive,loved cotton tshirt soft fabric true size
+Nike,Fast delivery and the running shoes are very comfortable for daily wear,4,Positive,fast delivery running shoes comfortable daily wear
+Adidas,Beautiful sneakers. Colour was exactly as shown on the website,5,Positive,beautiful sneakers colour exactly shown website
+Levi's,The jeans fit well around the waist and the denim feels strong,4,Positive,jeans fit well around waist denim feels strong
+Uniqlo,This linen shirt is light and perfect for summer,5,Positive,linen shirt light perfect summer
+Myntra,The kurta fabric is soft and the print has not faded after washing,4,Positive,kurta fabric soft print not faded washing
+Ajio,The handbag looks elegant and the strap is sturdy,4,Positive,handbag looks elegant strap sturdy
+Zara,The wool coat is warm and the size was accurate,5,Positive,wool coat warm size accurate
+H&M,The hoodie is soft and the colours stayed bright after washing,4,Positive,hoodie soft colours stayed bright washing
+Nike,The sports bra is supportive and comfortable during workouts,5,Positive,sports bra supportive comfortable workouts
+Adidas,Trainers have good grip and they did not smell like strong chemicals,4,Positive,trainers good grip not smell like strong chemicals
+Levi's,The denim jacket has a classic look and the pockets are useful,4,Positive,denim jacket classic look pockets useful
+Uniqlo,The thermal top is thin but keeps me warm in winter,5,Positive,thermal top thin keeps warm winter
+Myntra,The saree blouse stitching is neat and delivery was quick,4,Positive,saree blouse stitching neat delivery quick
+Ajio,Sunglasses match the photos and the case was included,4,Positive,sunglasses match photos case included
+Zara,The midi dress is flattering and the material does not feel cheap,5,Positive,midi dress flattering material not feel cheap
+H&M,The basic white shirt is crisp and good value for the price,4,Positive,basic white shirt crisp good value price
+Zara,The shirt shrank after one wash and the colour faded badly,1,Negative,shirt shrank one wash colour faded badly
+H&M,Shoes arrived with a broken sole. Very poor quality control,1,Negative,shoes arrived broken sole poor quality control
+Nike,Size chart is wrong. Ordered medium and it fits like extra small,2,Negative,size chart wrong ordered medium fits like extra small
+Adidas,Zipper broke on the second day and customer support did not reply,1,Negative,zipper broke second day customer support not reply
+Levi's,Jeans ripped at the pocket after a week of normal wear,2,Negative,jeans ripped pocket week normal wear
+Uniqlo,The package was late and the tshirt had a hole near the seam,1,Negative,package late tshirt hole near seam
+Myntra,Colour of the dress is completely different from the website photo,2,Negative,colour dress completely different website photo
+Ajio,The wallet stitching came apart and the leather feels fake,1,Negative,wallet stitching came apart leather feels fake
+Zara,Buttons popped off the coat the first time I wore it,2,Negative,buttons popped coat first time wore
+H&M,The leggings are see through and the waistband rolls down,1,Negative,leggings see waistband rolls
+Nike,Running shoes caused blisters and the sole started peeling,2,Negative,running shoes caused blisters sole started peeling
+Adidas,The hoodie pilled after one wash and already looks old,2,Negative,hoodie pilled one wash already looks old
+Levi's,Ordered boots and received sandals. The return process was confusing,1,Negative,ordered boots received sandals return process confusing
+Uniqlo,The trousers are too thin and they tore at the knee,2,Negative,trousers thin tore knee
+Myntra,Kurta dye bled onto other clothes in the washing machine,1,Negative,kurta dye bled onto clothes washing machine
+Ajio,Earrings tarnished in two days and the clasp is loose,2,Negative,earrings tarnished two days clasp loose
+Zara,Delivery took two weeks and the blouse arrived stained,1,Negative,delivery took two weeks blouse arrived stained
+H&M,The hoodie is okay. Nothing special but not bad for the price,3,Neutral,hoodie okay nothing special not bad price
+Nike,Average socks. Fit is fine and they look like the photos,3,Neutral,average socks fit fine look like photos
+Adidas,The cap is acceptable. Colour is slightly lighter than expected,3,Neutral,cap acceptable colour slightly lighter expected
+Levi's,The belt is decent. Leather is firm and the buckle is simple,3,Neutral,belt decent leather firm buckle simple
+Uniqlo,The scarf is alright. It is warm enough for mild weather,3,Neutral,scarf alright warm enough mild weather
+Myntra,The dupatta is average quality. Print is nice but fabric is thin,3,Neutral,dupatta average quality print nice fabric thin
+Ajio,The perfume smell is mild. The bottle looks like the listing,3,Neutral,perfume smell mild bottle looks like listing
+Zara,The skirt is fine for casual wear. Length was a bit shorter than shown,3,Neutral,skirt fine casual wear length bit shorter shown
+H&M,Pyjamas are comfortable enough. The elastic is a little tight,3,Neutral,pyjamas comfortable enough elastic little tight

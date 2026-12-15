@@ -1,0 +1,26 @@
+BEST FASHION SENTIMENT MODEL
+========================================
+
+Selected configuration: Linear SVC - Unigrams and Bigrams
+Training and validation reviews: 19238
+Final test reviews: 3396
+
+Accuracy: 0.8213
+Weighted Precision: 0.7921
+Weighted Recall: 0.8213
+Weighted F1: 0.8024
+Macro F1: 0.5781
+
+Classification Report:
+              precision    recall  f1-score   support
+
+    Negative       0.56      0.44      0.49       355
+     Neutral       0.41      0.26      0.32       424
+    Positive       0.88      0.96      0.92      2617
+
+    accuracy                           0.82      3396
+   macro avg       0.62      0.55      0.58      3396
+weighted avg       0.79      0.82      0.80      3396
+
+
+Sentiment labels are derived from customer ratings.

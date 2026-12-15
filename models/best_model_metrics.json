@@ -1,0 +1,11 @@
+{
+    "selected_model": "Linear SVC - Unigrams and Bigrams",
+    "training_and_validation_reviews": 19238,
+    "test_reviews": 3396,
+    "accuracy": 0.8212603062426383,
+    "weighted_precision": 0.7920726527982619,
+    "weighted_recall": 0.8212603062426383,
+    "weighted_f1": 0.8024383036921369,
+    "macro_f1": 0.5781378875855562,
+    "note": "Labels are derived from customer ratings."
+}

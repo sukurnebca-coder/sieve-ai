@@ -1,0 +1,26 @@
+REAL FASHION SENTIMENT MODEL EVALUATION
+=============================================
+
+Usable reviews: 22634
+Training reviews: 18107
+Testing reviews: 4527
+
+Accuracy: 0.8250
+Weighted Precision: 0.7905
+Weighted Recall: 0.8250
+Weighted F1-score: 0.7962
+Macro F1-score: 0.5710
+
+Classification Report:
+              precision    recall  f1-score   support
+
+    Negative       0.67      0.40      0.50       474
+     Neutral       0.45      0.22      0.29       565
+    Positive       0.86      0.98      0.92      3488
+
+    accuracy                           0.83      4527
+   macro avg       0.66      0.53      0.57      4527
+weighted avg       0.79      0.83      0.80      4527
+
+
+Note: Sentiment labels are derived from customer ratings.

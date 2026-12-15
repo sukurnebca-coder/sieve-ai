@@ -1,0 +1,17 @@
+{
+    "dataset": "Women's Clothing E-Commerce Reviews",
+    "usable_reviews": 22634,
+    "training_reviews": 18107,
+    "testing_reviews": 4527,
+    "accuracy": 0.8250497017892644,
+    "weighted_precision": 0.7904567262845429,
+    "weighted_recall": 0.8250497017892644,
+    "weighted_f1": 0.796209788323074,
+    "macro_f1": 0.5709533340007927,
+    "sentiment_distribution": {
+        "Positive": 17442,
+        "Neutral": 2823,
+        "Negative": 2369
+    },
+    "note": "Sentiment labels are derived from customer ratings and are not independently verified sentiment annotations."
+}

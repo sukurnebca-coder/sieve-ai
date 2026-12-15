@@ -1,0 +1,44 @@
+{
+  "warning": "These scores come from a tiny made-up practice set of fashion and shopping reviews. They show that the training script runs. They are not a real-world accuracy, and they should not be quoted on a resume as a business result. Train again on a larger public dataset before you cite a score.",
+  "rows": 44,
+  "train_rows": 33,
+  "test_rows": 11,
+  "stratified": true,
+  "random_state": 42,
+  "test_size": 0.25,
+  "accuracy": 0.5454545454545454,
+  "precision_weighted": 0.6818181818181818,
+  "recall_weighted": 0.5454545454545454,
+  "f1_weighted": 0.5160839160839161,
+  "precision_macro": 0.6666666666666666,
+  "recall_macro": 0.5166666666666667,
+  "f1_macro": 0.5051282051282051,
+  "classification_report": "              precision    recall  f1-score   support\n\n    Negative       1.00      0.25      0.40         4\n     Neutral       0.50      0.50      0.50         2\n    Positive       0.50      0.80      0.62         5\n\n    accuracy                           0.55        11\n   macro avg       0.67      0.52      0.51        11\nweighted avg       0.68      0.55      0.52        11\n",
+  "confusion_matrix": [
+    [
+      1,
+      0,
+      3
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      4
+    ]
+  ],
+  "labels": [
+    "Negative",
+    "Neutral",
+    "Positive"
+  ],
+  "class_counts": {
+    "Negative": 17,
+    "Neutral": 9,
+    "Positive": 18
+  }
+}

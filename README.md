@@ -1,8 +1,8 @@
-# Brand Sentiment Intelligence
+# SIEVE | Brand Intelligence
 
-An AI-powered fashion customer sentiment analysis and business intelligence dashboard built using Python, Machine Learning, Natural Language Processing, Generative AI, and Streamlit.
+**SIEVE** is an AI-powered fashion customer sentiment analysis and brand intelligence dashboard built using Python, Machine Learning, Natural Language Processing, Generative AI, and Streamlit.
 
-The application analyses fashion e-commerce customer reviews, classifies sentiment, identifies common customer complaints, and generates AI-powered insights to help understand customer feedback.
+The application analyses fashion e-commerce customer reviews, classifies customer sentiment, identifies recurring product complaints, and generates AI-powered insights to help transform customer feedback into meaningful business intelligence.
 
 ## Features
 
@@ -52,7 +52,7 @@ Evaluation metrics and confusion matrices are available in the `models/` directo
 ## Project Structure
 
 ```text
-brand-sentiment-intelligence/
+sieve/
 │
 ├── app.py
 ├── preprocess.py
@@ -64,6 +64,9 @@ brand-sentiment-intelligence/
 ├── clean_real_dataset.py
 ├── requirements.txt
 ├── README.md
+│
+├── assets/
+│   └── sieve_logo.png
 │
 ├── dataset/
 │   ├── sample_reviews.csv
@@ -84,13 +87,13 @@ brand-sentiment-intelligence/
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/sukurnebca-coder/brand-sentiment-intelligence.git
+git clone https://github.com/sukurnebca-coder/sieve.git
 ```
 
 2. Navigate to the project directory:
 
 ```bash
-cd brand-sentiment-intelligence
+cd sieve
 ```
 
 3. Install dependencies:
@@ -115,12 +118,13 @@ streamlit run app.py
 
 ## Try the Live Dashboard
 
-1. Open the deployed application.
-2. Download the sample dataset: [cleaned_fashion_reviews.csv](https://github.com/sukurnebca-coder/brand-sentiment-intelligence/blob/main/dataset/cleaned_fashion_reviews.csv).
+1. Open the deployed SIEVE application.
+2. Download the sample dataset: [cleaned_fashion_reviews.csv](https://github.com/sukurnebca-coder/sieve/blob/main/dataset/cleaned_fashion_reviews.csv).
 3. Upload the CSV using the dashboard's file uploader.
 4. Explore sentiment predictions, category analysis, complaint detection, and AI-generated insights.
 
 You can also upload your own compatible customer review CSV.
+
 ## Limitations
 
 - Sentiment predictions may not always reflect the actual meaning or context of a review.
@@ -137,4 +141,4 @@ You can also upload your own compatible customer review CSV.
 
 ## Author
 
-Developed as a machine learning and generative AI portfolio project.
+Developed as a Machine Learning and Generative AI portfolio project.roject.

@@ -2,8 +2,9 @@
 
 
 
+```python
 """
-Brand Sentiment Intelligence
+SIEVE
 Stage 10: Advanced Customer Intelligence Dashboard
 
 Features:
@@ -51,16 +52,16 @@ MODEL_PATH = (
 GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 st.set_page_config(
-    page_title="Brand Sentiment Intelligence",
-    page_icon="🛍️",
+    page_title="SIEVE | Brand Intelligence",
+    page_icon="🔍",
     layout="wide",
 )
 
-st.title("🛍️ Brand Sentiment Intelligence")
+st.title("SIEVE")
 
 st.caption(
-    "Analyse real fashion e-commerce customer reviews using "
-    "machine learning, NLP and Gemini Generative AI."
+    "AI-POWERED BRAND INTELLIGENCE | "
+    "Transform customer feedback into meaningful insights."
 )
 
 
@@ -268,11 +269,16 @@ except Exception as error:
 # -----------------------------
 # Sidebar information
 # -----------------------------
-st.sidebar.header("About this project")
+st.sidebar.title("SIEVE")
+
+st.sidebar.caption(
+    "AI-Powered Brand Intelligence"
+)
 
 st.sidebar.write(
-    "This dashboard combines a TF-IDF-based machine-learning "
-    "sentiment model with Google's Gemini Generative AI."
+    "SIEVE transforms customer feedback into meaningful "
+    "insights using machine learning, natural language "
+    "processing and Google's Gemini Generative AI."
 )
 
 st.sidebar.info(
@@ -282,13 +288,14 @@ st.sidebar.info(
     "and should not be treated as verified customer opinions."
 )
 
-st.sidebar.write("**Analysis features:**")
+st.sidebar.write("**Platform capabilities:**")
 
 st.sidebar.write(
     "- Sentiment prediction\n"
     "- Product category analysis\n"
     "- Customer complaint detection\n"
-    "- Gemini AI recommendations"
+    "- Gemini AI insights\n"
+    "- Business recommendations"
 )
 
 
@@ -861,7 +868,7 @@ if uploaded_file is not None:
             st.download_button(
                 label="Download All Analysed Results as CSV",
                 data=csv_data,
-                file_name="brand_sentiment_analysis.csv",
+                file_name="sieve_analysis.csv",
                 mime="text/csv",
             )
 
@@ -909,6 +916,7 @@ else:
 st.divider()
 
 st.caption(
-    "Brand Sentiment Intelligence | Machine Learning, "
-    "NLP, Generative AI and Customer Analytics"
+    "SIEVE | AI-Powered Brand Intelligence | "
+    "Machine Learning, NLP, Generative AI and Customer Analytics"
 )
+```

@@ -1,8 +1,6 @@
 
 
 
-
-```python
 """
 SIEVE
 Stage 10: Advanced Customer Intelligence Dashboard
@@ -919,4 +917,3 @@ st.caption(
     "SIEVE | AI-Powered Brand Intelligence | "
     "Machine Learning, NLP, Generative AI and Customer Analytics"
 )
-```

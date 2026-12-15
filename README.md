@@ -113,6 +113,14 @@ GEMINI_API_KEY = "your_api_key_here"
 streamlit run app.py
 ```
 
+## Try the Live Dashboard
+
+1. Open the deployed application.
+2. Download the sample dataset: [cleaned_fashion_reviews.csv](https://github.com/sukurnebca-coder/brand-sentiment-intelligence/blob/main/dataset/cleaned_fashion_reviews.csv).
+3. Upload the CSV using the dashboard's file uploader.
+4. Explore sentiment predictions, category analysis, complaint detection, and AI-generated insights.
+
+You can also upload your own compatible customer review CSV.
 ## Limitations
 
 - Sentiment predictions may not always reflect the actual meaning or context of a review.

@@ -1,11 +1,12 @@
 
+
 """
 SIEVE
 Stage 10: Advanced Customer Intelligence Dashboard
 
 Features:
 - Machine Learning sentiment prediction
-- Hybrid sentiment correction for clear product failures
+- Hybrid sentiment correction for product complaints
 - Red highlighting for negative sentiment
 - Gemini AI customer insights with automatic retries
 - Product category sentiment analysis
@@ -75,14 +76,16 @@ st.caption(
 
 
 # -----------------------------
-# Sentiment correction
+# Improved sentiment correction
 # -----------------------------
 def apply_sentiment_correction(original_review, model_prediction):
     """
-    Correct clear product-failure cases that may be missed by the ML model.
+    Apply a rule-based correction for clear fashion-product complaints.
 
-    The original review is checked so important context is not lost
-    during text cleaning.
+    The original review is checked so that context is not lost during
+    text cleaning. Complaint phrases are checked locally for negation,
+    so an unrelated negation elsewhere in the review does not hide a
+    genuine complaint.
     """
 
     if not isinstance(original_review, str):
@@ -92,34 +95,68 @@ def apply_sentiment_correction(original_review, model_prediction):
         original_review.lower().replace("’", "'").split()
     )
 
+    # These patterns describe specific product problems, not merely
+    # negative-sounding words such as "but" or "although".
     negative_issue_patterns = [
+        # Breakage and physical damage
         r"\b(?:broke|broken|breaks|snapped|cracked|shattered)\b",
         r"\b(?:tore|torn|ripped|split|separated)\b",
-        r"\b(?:fell apart|came apart)\b",
+        r"\b(?:fell apart|came apart|falling apart)\b",
         r"\b(?:stopped working|doesn't work|does not work|won't work|wouldn't work)\b",
         r"\b(?:failed|malfunctioned|defective|faulty)\b",
-        r"\b(?:zip|zipper|chain|button|clasp|strap|seam|stitch(?:ing)?)\s+(?:broke|broken|snapped|came off|fell off)\b",
+        r"\b(?:zip|zipper|chain|button|clasp|strap|seam|stitch(?:ing)?)\s+(?:broke|broken|snapped|came off|fell off|opened)\b",
         r"\b(?:broke|snapped|came off|fell off)\s+(?:after|within)\s+(?:one|1|a)\s+(?:use|wear|day|wash)\b",
+
+        # Comfort complaints
+        r"\b(?:uncomfortable|itchy|irritating|painful|scratchy)\b",
+        r"\bnot\s+(?:comfortable|soft)\b",
+        r"\b(?:causes?|causing)\s+(?:itching|irritation|pain)\b",
+
+        # Fabric and material complaints
+        r"\b(?:cheap|poor|low[- ]quality|inferior)\s+(?:fabric|material|cloth|quality)\b",
+        r"\b(?:fabric|material|cloth)\s+(?:is|feels?|felt)\s+(?:cheap|rough|poor|low[- ]quality|inferior)\b",
+        r"\b(?:fabric|material|cloth)\s+(?:started|starts)\s+(?:tearing|ripping|pilling)\b",
+
+        # Stitching and construction complaints
+        r"\b(?:stitching|stitches|seam|seams)\s+(?:started\s+)?(?:coming apart|came apart|coming loose|came loose|opened|opened up|unravelled|unraveled)\b",
+        r"\b(?:loose|uneven|poor|bad)\s+(?:stitching|stitches|seams)\b",
+        r"\bthreads?\s+(?:are\s+)?coming loose\b",
+
+        # Fit complaints when clearly expressed as a problem
+        r"\b(?:very|extremely)\s+(?:tight|loose)\s+(?:fit|fitting)\b",
+        r"\b(?:poor|terrible|bad)\s+(?:fit|fitting)\b",
     ]
 
-    negated_issue_patterns = [
-        r"\b(?:not|never)\s+(?:broken|broke|snapped|cracked|torn|ripped)\b",
-        r"\b(?:didn't|did not|doesn't|does not|hasn't|has not)\s+(?:break|broke|snap|crack|tear|rip)\b",
-        r"\bno\s+(?:breakage|damage|defects?|issues?)\b",
+    # Negation is evaluated immediately before each matched complaint.
+    # This avoids a negation in one part of a review cancelling a real
+    # complaint in another part.
+    negation_patterns = [
+        r"\bnot\s+(?:at all\s+)?$",
+        r"\bnever\s+$",
+        r"\bno\s+$",
+        r"\bdid not\s+(?:really\s+)?$",
+        r"\bdidn't\s+(?:really\s+)?$",
+        r"\bdoes not\s+(?:really\s+)?$",
+        r"\bdoesn't\s+(?:really\s+)?$",
+        r"\bhas not\s+$",
+        r"\bhasn't\s+$",
+        r"\bwithout\s+$",
     ]
 
-    has_negated_issue = any(
-        re.search(pattern, text)
-        for pattern in negated_issue_patterns
-    )
+    for pattern in negative_issue_patterns:
+        for match in re.finditer(pattern, text):
+            # Include a short window before the complaint phrase only.
+            preceding_text = text[max(0, match.start() - 55):match.start()]
 
-    has_clear_issue = any(
-        re.search(pattern, text)
-        for pattern in negative_issue_patterns
-    )
+            # "not uncomfortable" means the reviewer is denying
+            # discomfort; "not comfortable" is itself a complaint.
+            is_negated = any(
+                re.search(negation_pattern, preceding_text)
+                for negation_pattern in negation_patterns
+            )
 
-    if has_clear_issue and not has_negated_issue:
-        return "Negative"
+            if not is_negated:
+                return "Negative"
 
     return model_prediction
 
@@ -459,7 +496,7 @@ if predict_button:
 
                 if prediction != model_prediction:
                     st.info(
-                        "A clear product failure or defect was detected "
+                        "A product complaint or defect was detected "
                         "in the original review, so the final sentiment "
                         "was corrected from the model's initial prediction."
                     )
@@ -529,7 +566,7 @@ if uploaded_file is not None:
 
             results = prepared_df.copy()
 
-            # Apply the same correction to uploaded CSV predictions.
+            # Apply the same improved correction to uploaded CSV reviews.
             results["predicted_sentiment"] = [
                 apply_sentiment_correction(
                     original_review,
@@ -1044,4 +1081,3 @@ st.caption(
     "SIEVE | AI-Powered Brand Intelligence | "
     "Machine Learning, NLP, Generative AI and Customer Analytics"
 )
-

@@ -1,13 +1,12 @@
 
-
-
-
 """
 SIEVE
 Stage 10: Advanced Customer Intelligence Dashboard
 
 Features:
 - Machine Learning sentiment prediction
+- Hybrid sentiment correction for clear product failures
+- Red highlighting for negative sentiment
 - Gemini AI customer insights with automatic retries
 - Product category sentiment analysis
 - Automatic complaint detection
@@ -20,6 +19,7 @@ Run from the project root:
 """
 
 from pathlib import Path
+import re
 import time
 
 import joblib
@@ -57,13 +57,12 @@ st.set_page_config(
 )
 
 st.logo(
-    "assets/sieve_logo.png",
+    str(BASE_DIR / "assets" / "sieve_logo.png"),
     size="large"
 )
 
-# Main dashboard logo
 st.image(
-    "assets/sieve_logo.png",
+    str(BASE_DIR / "assets" / "sieve_logo.png"),
     width=120
 )
 
@@ -73,6 +72,105 @@ st.caption(
     "AI-POWERED BRAND INTELLIGENCE | "
     "Transform customer feedback into meaningful insights."
 )
+
+
+# -----------------------------
+# Sentiment correction
+# -----------------------------
+def apply_sentiment_correction(original_review, model_prediction):
+    """
+    Correct clear product-failure cases that may be missed by the ML model.
+
+    The original review is checked so important context is not lost
+    during text cleaning.
+    """
+
+    if not isinstance(original_review, str):
+        return model_prediction
+
+    text = " ".join(
+        original_review.lower().replace("’", "'").split()
+    )
+
+    negative_issue_patterns = [
+        r"\b(?:broke|broken|breaks|snapped|cracked|shattered)\b",
+        r"\b(?:tore|torn|ripped|split|separated)\b",
+        r"\b(?:fell apart|came apart)\b",
+        r"\b(?:stopped working|doesn't work|does not work|won't work|wouldn't work)\b",
+        r"\b(?:failed|malfunctioned|defective|faulty)\b",
+        r"\b(?:zip|zipper|chain|button|clasp|strap|seam|stitch(?:ing)?)\s+(?:broke|broken|snapped|came off|fell off)\b",
+        r"\b(?:broke|snapped|came off|fell off)\s+(?:after|within)\s+(?:one|1|a)\s+(?:use|wear|day|wash)\b",
+    ]
+
+    negated_issue_patterns = [
+        r"\b(?:not|never)\s+(?:broken|broke|snapped|cracked|torn|ripped)\b",
+        r"\b(?:didn't|did not|doesn't|does not|hasn't|has not)\s+(?:break|broke|snap|crack|tear|rip)\b",
+        r"\bno\s+(?:breakage|damage|defects?|issues?)\b",
+    ]
+
+    has_negated_issue = any(
+        re.search(pattern, text)
+        for pattern in negated_issue_patterns
+    )
+
+    has_clear_issue = any(
+        re.search(pattern, text)
+        for pattern in negative_issue_patterns
+    )
+
+    if has_clear_issue and not has_negated_issue:
+        return "Negative"
+
+    return model_prediction
+
+
+# -----------------------------
+# Sentiment display formatting
+# -----------------------------
+def display_sentiment(sentiment):
+    """
+    Display sentiment using Streamlit's coloured message boxes.
+    """
+
+    if sentiment == "Negative":
+        st.error(f"Predicted sentiment: {sentiment}")
+
+    elif sentiment == "Positive":
+        st.success(f"Predicted sentiment: {sentiment}")
+
+    else:
+        st.info(f"Predicted sentiment: {sentiment}")
+
+
+def style_sentiment_cell(value):
+    """
+    Apply colours to sentiment values in the results table.
+    """
+
+    if value == "Negative":
+        return "color: #ff4b4b; font-weight: bold;"
+
+    elif value == "Positive":
+        return "color: #21c354; font-weight: bold;"
+
+    elif value == "Neutral":
+        return "color: #3498db; font-weight: bold;"
+
+    return ""
+
+
+def style_results_table(dataframe):
+    """
+    Colour the predicted_sentiment column in the results table.
+    """
+
+    if "predicted_sentiment" not in dataframe.columns:
+        return dataframe
+
+    return dataframe.style.map(
+        style_sentiment_cell,
+        subset=["predicted_sentiment"]
+    )
 
 
 # -----------------------------
@@ -158,15 +256,12 @@ Reviews to analyse:
 """
 
         # Retry temporary server errors.
-        # Delays: 2 seconds, 4 seconds, then 8 seconds.
         max_attempts = 3
-
         retry_delays = [2, 4, 8]
 
         for attempt in range(max_attempts):
 
             try:
-
                 response = client.models.generate_content(
                     model=GEMINI_MODEL,
                     contents=prompt
@@ -218,7 +313,6 @@ Reviews to analyse:
                 else:
 
                     if is_retryable:
-
                         st.error(
                             "Gemini is currently experiencing high demand "
                             "and could not complete the request after "
@@ -226,7 +320,6 @@ Reviews to analyse:
                         )
 
                     else:
-
                         st.error(
                             f"Gemini API error: {error}"
                         )
@@ -264,7 +357,6 @@ if not MODEL_PATH.exists():
 
 
 try:
-
     model = load_model(MODEL_PATH)
 
 except Exception as error:
@@ -356,18 +448,27 @@ if predict_button:
 
             try:
 
-                prediction = model.predict(
+                model_prediction = model.predict(
                     [cleaned_text]
                 )[0]
 
-                st.success(
-                    f"Predicted sentiment: **{prediction}**"
+                prediction = apply_sentiment_correction(
+                    review_text,
+                    model_prediction
                 )
+
+                if prediction != model_prediction:
+                    st.info(
+                        "A clear product failure or defect was detected "
+                        "in the original review, so the final sentiment "
+                        "was corrected from the model's initial prediction."
+                    )
+
+                display_sentiment(prediction)
 
                 with st.expander(
                     "See how the review was cleaned"
                 ):
-
                     st.write(cleaned_text)
 
             except Exception as error:
@@ -422,13 +523,23 @@ if uploaded_file is not None:
             # -----------------------------
             # Machine Learning predictions
             # -----------------------------
-            predictions = model.predict(
+            model_predictions = model.predict(
                 prepared_df["cleaned_review"].tolist()
             )
 
             results = prepared_df.copy()
 
-            results["predicted_sentiment"] = predictions
+            # Apply the same correction to uploaded CSV predictions.
+            results["predicted_sentiment"] = [
+                apply_sentiment_correction(
+                    original_review,
+                    model_prediction
+                )
+                for original_review, model_prediction in zip(
+                    results["review"].tolist(),
+                    model_predictions
+                )
+            ]
 
             st.success(
                 f"Successfully analysed {len(results)} reviews."
@@ -864,8 +975,12 @@ if uploaded_file is not None:
                 "Analysed Review Details"
             )
 
+            styled_results = style_results_table(
+                filtered_results
+            )
+
             st.dataframe(
-                filtered_results,
+                styled_results,
                 use_container_width=True,
                 hide_index=True
             )
@@ -929,3 +1044,4 @@ st.caption(
     "SIEVE | AI-Powered Brand Intelligence | "
     "Machine Learning, NLP, Generative AI and Customer Analytics"
 )
+
